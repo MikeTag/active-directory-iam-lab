@@ -33,7 +33,7 @@ Administrar → Agregar roles y características → Servicios de dominio de Act
 3. Niveles funcionales por defecto y contraseña de DSRM (solo laboratorio).
 4. Nombre NetBIOS `LAB` y rutas por defecto.
 5. Instalar; el servidor se reinicia solo.
-6. Inicio de sesión como `LAB\Administrator`.
+6. Inicio de sesión como `LAB\Administrador` (el nombre de la cuenta depende del idioma del sistema; aquí es español).
 
 ## Verificación
 "Usuarios y equipos de Active Directory" muestra el dominio `lab.local` con sus contenedores predeterminados (Builtin, Computers, Domain Controllers, Users y otros).
