@@ -33,19 +33,41 @@ Detalle de `TI`: el permiso del grupo no es heredado, y `Usuarios` ya no figura.
 ![Permisos avanzados de la carpeta TI](capturas/06-permisos-avanzados-ti.png)
 
 ## Pruebas desde PC01
-**`aperez` (GG-Ventas) en Ventas: acceso permitido.** Pudo crear un archivo, y el propietario es `LAB\aperez`.
+Se probaron las **9 combinaciones** de usuario y carpeta (3 usuarios × 3 carpetas), accediendo por la ruta `\\DC01\Compartido`. Cada prueba se hizo desde PowerShell, con la sesión del usuario correspondiente, y se ejecutó `whoami` justo antes para que la propia captura muestre qué cuenta realizó la prueba.
 
-![aperez creó un archivo en Ventas](capturas/06-aperez-ventas.png)
+Acceso permitido (se crea un archivo y se lista la carpeta):
+```powershell
+cls; whoami; New-Item "\\DC01\Compartido\<carpeta>\<archivo>.txt" -ItemType File | Out-Null; dir \\DC01\Compartido\<carpeta>
+```
+Acceso denegado:
+```powershell
+cls; whoami; dir \\DC01\Compartido\<carpeta>
+```
 
-**`aperez` en TI: acceso denegado.** Windows muestra el error de red por falta de permiso.
+**Resultado: las 9 pruebas coinciden con lo esperado.**
 
-![Acceso denegado de aperez a la carpeta TI](capturas/06-aperez-ti-denegado.png)
+| Usuario | Ventas | TI | RRHH |
+|---|---|---|---|
+| aperez (GG-Ventas) | Permitido | Denegado | Denegado |
+| mruiz (GG-TI) | Denegado | Permitido | Denegado |
+| storres (GG-RRHH) | Denegado | Denegado | Permitido |
 
-**`mruiz` (GG-TI) en TI: acceso permitido.** Creó un archivo, y el propietario es `LAB\mruiz`.
+### aperez (Ventas)
+![aperez en Ventas: permitido](capturas/06-aperez-ventas-permitido.png)
+![aperez en TI: denegado](capturas/06-aperez-ti-denegado.png)
+![aperez en RRHH: denegado](capturas/06-aperez-rrhh-denegado.png)
 
-![mruiz creó un archivo en TI](capturas/06-mruiz-ti.png)
+### mruiz (TI)
+![mruiz en TI: permitido](capturas/06-mruiz-ti-permitido.png)
+![mruiz en Ventas: denegado](capturas/06-mruiz-ventas-denegado.png)
+![mruiz en RRHH: denegado](capturas/06-mruiz-rrhh-denegado.png)
 
-El registro completo de pruebas está en [pruebas.md](../pruebas.md).
+### storres (RRHH)
+![storres en RRHH: permitido](capturas/06-storres-rrhh-permitido.png)
+![storres en Ventas: denegado](capturas/06-storres-ventas-denegado.png)
+![storres en TI: denegado](capturas/06-storres-ti-denegado.png)
+
+Los archivos de prueba de las primeras pruebas (hechas con el Explorador) se eliminaron y se repitió todo desde PowerShell. La tabla completa está en [pruebas.md](../pruebas.md).
 
 ## Problemas encontrados
 
