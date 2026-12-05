@@ -72,16 +72,21 @@ Los archivos de prueba de las primeras pruebas (hechas con el Explorador) se eli
 ## Problemas encontrados
 
 ### La carpeta compartida no aparecía en "Red" desde PC01
-**Síntoma:** al abrir "Red" en el Explorador, no se veían los equipos ni las carpetas compartidas.
+**Síntoma:** al abrir "Red" en el Explorador, Windows indicaba que la detección de redes y el uso compartido de archivos estaban desactivados, y no se listaba DC01.
 
-**Causa:** en PC01 estaban desactivadas la detección de redes y el uso compartido de archivos.
+**Causa:** esas funciones vienen desactivadas en las redes nuevas, y activarlas requiere permisos de administrador local. Con una cuenta de empleado (por ejemplo `aperez`), Windows pide una **elevación** con credenciales de administrador. Es el comportamiento esperado del principio de mínimo privilegio: un usuario estándar no puede cambiar la configuración de red del equipo.
 
-**Solución:** activarlas desde el aviso que muestra Windows en "Red" y acceder a la ruta compartida.
+**Solución adoptada:** los empleados no necesitan explorar "Red". Acceden directamente a la carpeta con su ruta:
+- Win + R → `\\DC01\Compartido`
+- o desde PowerShell: `dir \\DC01\Compartido`
 
-**Lección:** que un recurso no aparezca en la lista no significa que los permisos estén mal. Acceder directamente por la ruta (`\\DC01\Compartido`) permite descartar problemas de detección.
+Así no se activa nada ni se le da permisos de administrador a ningún usuario. Si la empresa quisiera que la lista de "Red" funcionara para todos, la opción correcta sería que un administrador lo configure una sola vez, o distribuirlo mediante una GPO, y no elevar a los empleados.
+
+**Lección:** que un recurso no aparezca en la lista no significa que los permisos estén mal. La detección de redes es solo una comodidad de exploración; la ruta directa (`\\DC01\Compartido`) funciona sin ella, y permite descartar problemas de detección. Además, no se debe dar privilegios de administrador a un usuario para resolver un problema de comodidad.
 
 ## Aprendizajes
 - Los permisos se asignan a **grupos**; las altas, cambios de área y bajas se resuelven moviendo a la persona de grupo.
 - Quitar la herencia y el grupo `Usuarios` es lo que impide que cualquiera pueda entrar a todas las carpetas.
 - La compartición y NTFS se combinan, y gana la más restrictiva.
+- Un usuario estándar no puede cambiar la configuración de red del equipo (pide elevación), y no hace falta: se accede por la ruta directa.
 - **Mejora posible:** cambiar `Todos` por `Usuarios autenticados` en la compartición.

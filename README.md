@@ -32,7 +32,7 @@ Entender cómo funciona la gestión de identidades en una empresa: crear identid
 | 4 | OUs, grupos y usuarios | ✅ |
 | 5 | Cliente unido al dominio | ✅ |
 | 6 | Permisos por rol (RBAC) | ✅ |
-| 7 | Políticas de grupo (GPO) | ⏳ |
+| 7 | Políticas de grupo (GPO) | ✅ |
 
 ## Arquitectura
 ```mermaid
@@ -64,7 +64,7 @@ flowchart LR
 4. [OUs, grupos y usuarios](docs/04-ou-grupos-usuarios.md)
 5. [Cliente y unión al dominio](docs/05-cliente-y-dominio.md)
 6. [Permisos por rol (RBAC)](docs/06-permisos-rbac.md)
-7. Políticas de grupo *(pendiente)*
+7. [Políticas de grupo (GPO)](docs/07-gpo.md)
 
 ## Resultados
 Las pruebas de acceso se registran en [pruebas.md](pruebas.md).
